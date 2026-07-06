@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flamin' Eight Tattoo Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0000;
+  --card:#150000;
+  --accent:#DC2626;
+  --text:#E8E8F0;
+  --muted:#6B7280;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+.sticky-nav{
+  position:sticky;top:0;z-index:1000;background:rgba(10,0,0,0.8);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;
+}
+.sticky-nav .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+.sticky-nav .nav-links{display:flex;gap:1.5rem;}
+.sticky-nav .nav-links a{color:var(--text);font-weight:600;}
+.sticky-nav .cta{background:var(--accent);color:#fff;padding:0.5rem 1rem;border-radius:4px;font-weight:600;}
+.hero{
+  position:relative;height:100vh;background:url('https://source.unsplash.com/1600x900/?tattoo,ink') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);
+}
+.hero-content{position:relative;z-index:1;color:#fff;}
+.hero .badge{
+  display:inline-block;background:var(--accent);color:#fff;padding:0.3rem 0.8rem;border-radius:4px;font-size:0.8rem;margin-bottom:1rem;
+}
+.hero h1{font-family:'Playfair Display',serif;font-size:3rem;margin:0.5rem 0;}
+.hero h1 em{color:var(--accent);}
+.hero .btn{background:var(--accent);color:#fff;padding:0.6rem 1.2rem;border-radius:4px;margin:0.5rem;font-weight:600;}
+.hero .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+.stats{
+  display:flex;gap:2rem;justify-content:center;padding:4rem 2rem;text-align:center;
+}
+.stats .stat{
+  background:var(--card);padding:2rem;border-radius:8px;width:120px;
+}
+.stats .stat h3{font-size:2rem;font-weight:700;margin-bottom:0.5rem;}
+.stats .stat p{font-size:0.9rem;color:var(--muted);}
+.about{
+  display:flex;gap:2rem;padding:4rem 2rem;align-items:center;
+}
+.about .text{flex:1;}
+.about .text h2{font-family:'Playfair Display',serif;font-size:2.5rem;margin-bottom:1rem;}
+.about .text ul{margin-top:1rem;}
+.about .text li{margin-bottom:0.5rem;}
+.about .image{flex:1;position:relative;}
+.about .image img{border-radius:8px;}
+.about .rating-card{
+  position:absolute;bottom:-20px;right:-20px;background:var(--card);padding:1rem;border-radius:8px;width:120px;text-align:center;
+}
+.about .rating-card h4{font-size:1.2rem;margin-bottom:0.5rem;}
+.about .rating-card .stars{color:var(--accent);font-size:1.2rem;}
+.services{
+  padding:4rem 2rem;background:var(--card);
+}
+.services .grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;
+}
+.services .card{
+  background:var(--bg);padding:1.5rem;border-radius:8px;position:relative;
+}
+.services .card::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--accent);
+}
+.services .card h3{font-family:'Playfair Display',serif;margin-top:1rem;font-size:1.2rem;}
+.why-us{
+  padding:4rem 2rem;background:var(--bg);
+}
+.why-us .grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;
+}
+.why-us .card{
+  background:var(--card);padding:2rem;border-radius:8px;position:relative;
+}
+.why-us .card .number{
+  font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);position:absolute;top:-10px;left:-10px;
+}
+.testimonials{
+  padding:4rem 2rem;background:var(--bg);
+}
+.testimonials .grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;
+}
+.testimonials .card{
+  background:var(--card);padding:1.5rem;border-radius:8px;position:relative;
+}
+.testimonials .card .stars{color:var(--accent);font-size:1.2rem;margin-bottom:0.5rem;}
+.testimonials .card p{font-style:italic;margin-bottom:0.5rem;}
+.testimonials .card .avatar{
+  width:40px;height:40px;border-radius:50%;background:var(--muted);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;
+}
+.contact{
+  padding:4rem 2rem;background:var(--card);
+}
+.contact .info{display:flex;gap:2rem;flex-wrap:wrap;}
+.contact .info div{flex:1;min-width:200px;}
+.contact .info h3{font-family:'Playfair Display',serif;margin-bottom:0.5rem;}
+.contact .info p{margin-bottom:0.5rem;}
+.contact .cta{
+  margin-top:1rem;
+}
+.contact .cta .btn{
+  background:var(--accent);color:#fff;padding:0.6rem 1.2rem;border-radius:4px;margin-right:0.5rem;font-weight:600;
+}
+.contact .cta .whatsapp{
+  background:#25D366;color:#fff;padding:0.6rem 1.2rem;border-radius:4px;font-weight:600;
+}
+footer{
+  background:var(--bg);color:var(--muted);padding:2rem;text-align:center;font-size:0.9rem;
+}
+footer .links{margin-bottom:1rem;}
+footer .links a{margin:0 0.5rem;color:var(--muted);}
+.whatsapp-float{
+  position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.3);animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+.rv{opacity:0;transform:translateY(20px);transition:all 0.6s ease-out;}
+.rv.on{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  .about{flex-direction:column;}
+  .about .image{margin-top:1rem;}
+  .sticky-nav{flex-direction:column;align-items:flex-start;}
+  .sticky-nav .nav-links{flex-direction:column;gap:0.5rem;margin-top:0.5rem;}
+}
+</style>
+</head>
+<body>
+<nav class="sticky-nav">
+  <div class="logo">Flamin' Eight Tattoo Studio</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="cta">Book Now</a>
+</nav>
+
+<section id="hero" class="hero rv">
+  <div class="hero-content">
+    <span class="badge">Tattoo Studio</span>
+    <h1>Flamin'<em>Eight</em> Tattoo Studio</h1>
+    <a href="#contact" class="btn">Contact Us</a>
+    <a href="#services" class="btn btn-outline">Our Services</a>
+  </div>
+</section>
+
+<section id="stats" class="stats rv">
+  <div class="stat">
+    <h3 class="counter" data-target="5000">0</h3>
+    <p>Customers</p>
+  </div>
+  <div class="stat">
+    <h3 class="counter" data-target="12">0</h3>
+    <p>Staff</p>
+  </div>
+  <div class="stat">
+    <h3>4.9★</h3>
+    <p>Rating</p>
+  </div>
+  <div class="stat">
+    <h3>10+</h3>
+    <p>Years</p>
+  </div>
+</section>
+
+<section id="about" class="about rv">
+  <div class="text">
+    <h2>About Us</h2>
+    <p>At Flamin' Eight Tattoo Studio, we blend artistry with precision to bring your vision to life. Our seasoned artists specialize in custom designs, ensuring each piece is unique and meaningful.</p>
+    <ul>
+      <li>Expert Artists</li>
+      <li>High-Quality Ink</li>
+      <li>Sanitary Environment</li>
+      <li>Personalized Consultations</li>
+    </ul>
+  </div>
+  <div class="image">
+    <img src="https://source.unsplash.com/800x600/?tattoo,ink" alt="Tattoo Studio Interior">
+    <div class="rating-card">
+      <h4>4.9★</h4>
+      <div class="stars">★★★★★</div>
+      <p>306 reviews</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services rv">
+  <div class="grid">
+    <div class="card">
+      <h3>Custom Portraits</h3>
+    </div>
+    <div class="card">
+      <h3>Tribal Designs</h3>
+    </div>
+    <div class="card">
+      <h3>Realism</h3>
+    </div>
+    <div class="card">
+      <h3>Watercolor</h3>
+    </div>
+    <div class="card">
+      <h3>Cover-Ups</h3>
+    </div>
+    <div class="card">
+      <h3>Aftercare</h3>
+    </div>
+  </div>
+</section>
+
+<section id="why-us" class="why-us rv">
+  <div class="grid">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Experienced Artists</h3>
+      <p>Our team has over a decade of experience.</p>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Premium Materials</h3>
+      <p>We use only the highest quality inks.</p>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Clean Studio</h3>
+      <p>Strict hygiene protocols are followed.</p>
+    </div>
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Customer Focus</h3>
+      <p>Personalized sessions for every client.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials rv">
+  <div class="grid">
+    <div class="card">
+      <div class="stars">★★★★★</div>
+      <p>"The best tattoo studio in London! The artist captured my vision perfectly."</p>
+      <div class="avatar">A</div>
+    </div>
+    <div class="card">
+      <div class="stars">★★★★★</div>
+      <p>"Clean, professional, and incredibly talented. Highly recommend!"</p>
+      <div class="avatar">B</div>
+    </div>
+    <div class="card">
+      <div class="stars">★★★★★</div>
+      <p>"A safe space to get my first tattoo. The staff made me feel comfortable."</p>
+      <div class="avatar">C</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact rv">
+  <div class="info">
+    <div>
+      <h3>Phone</h3>
+      <p>020 7267 7888</p>
+    </div>
+    <div>
+      <h3>Address</h3>
+      <p>2 Castle Rd, London NW1 8PP, UK</p>
+    </div>
+    <div>
+      <h3>Email</h3>
+      <p>info@flamineteight.com</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a href="tel:02072677888" class="btn">Call Now</a>
+    <a href="https://wa.me/02072677888" class="whatsapp">WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>© 2024 Flamin' Eight Tattoo Studio. All rights reserved.</p>
+</footer>
+
+<a href="https://wa.me/02072677888" class="whatsapp-float" aria-label="WhatsApp">💬</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('on');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const update = () => {
+      const target = +counter.getAttribute('data-target');
+      const count = +counter.innerText;
+      const step = Math.ceil(target / 200);
+      if(count < target){
+        counter.innerText = count + step;
+        setTimeout(update, 10);
+      } else {
+        counter.innerText = target;
+      }
+    };
+    update();
+  });
+});
+</script>
+</body>
+</html>
